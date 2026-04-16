@@ -1,0 +1,37 @@
+$primary: #2f8f5b;
+$secondary: #ff7a59;
+$dark: #263833;
+$light: #f6faf7;
+$white: #fff;
+
+$font-body: 'Open Sans', sans-serif;
+$font-heading: 'Raleway', sans-serif;
+
+@mixin professional-hover($distance: -6px) {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+  will-change: transform;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY($distance);
+      box-shadow: 0 18px 42px rgba(38, 56, 51, 0.14);
+    }
+  }
+
+  &:focus-within {
+    box-shadow: 0 18px 42px rgba(38, 56, 51, 0.14);
+  }
+}
+
+@mixin image-zoom {
+  overflow: hidden;
+
+  img {
+    transition: transform 0.55s ease, filter 0.55s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.14);
+    filter: saturate(1.08) contrast(1.03);
+  }
+}

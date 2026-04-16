@@ -1,0 +1,232 @@
+@use './tokens' as *;
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --bs-primary: #{$primary};
+  --bs-secondary: #{$secondary};
+  --bs-dark: #{$dark};
+  --bs-light: #{$light};
+  --fruitables-shadow: 0 18px 45px rgba(38, 56, 51, 0.1);
+  --fruitables-soft-border: rgba(47, 143, 91, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: $dark;
+  font-family: $font-body;
+  background:
+    radial-gradient(circle at top left, rgba(47, 143, 91, 0.08), transparent 34rem),
+    linear-gradient(180deg, #fff 0%, #fbfdfb 48%, #fff 100%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-heading;
+  font-weight: 800;
+}
+
+a {
+  text-decoration: none;
+}
+
+.btn {
+  font-weight: 600;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.25s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: none;
+      box-shadow: 0 10px 24px rgba(38, 56, 51, 0.12);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 122, 89, 0.72);
+    outline-offset: 3px;
+  }
+
+  &:active,
+  &.active {
+    border-color: $secondary !important;
+    box-shadow:
+      0 0 0 2px rgba($white, 0.95),
+      0 0 0 5px rgba($secondary, 0.34) !important;
+    transform: none !important;
+  }
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-md-square,
+.btn-lg-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-weight: normal;
+}
+
+.btn-square {
+  width: 32px;
+  height: 32px;
+}
+
+.btn-md-square {
+  width: 44px;
+  height: 44px;
+}
+
+.btn.border-secondary:hover {
+  color: $white !important;
+  background: $secondary !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, $primary, #3fbf7b) !important;
+  border-color: $primary !important;
+}
+
+.btn-outline-secondary {
+  color: $secondary !important;
+  border-color: rgba(255, 122, 89, 0.7) !important;
+
+  &:hover {
+    color: $white !important;
+    background: $secondary !important;
+  }
+}
+
+.form-control {
+  min-width: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:focus {
+    border-color: $secondary;
+    box-shadow: 0 0 0 0.25rem rgba(255, 122, 89, 0.16);
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+.container,
+.container-fluid {
+  min-width: 0;
+}
+
+.input-group {
+  min-width: 0;
+
+  > .form-control {
+    min-width: 0;
+  }
+}
+
+.text-primary {
+  color: $primary !important;
+}
+
+.text-secondary {
+  color: $secondary !important;
+}
+
+.bg-primary {
+  background-color: $primary !important;
+}
+
+.bg-secondary {
+  background-color: $secondary !important;
+}
+
+.bg-dark {
+  background-color: $dark !important;
+}
+
+.bg-light {
+  background-color: $light !important;
+}
+
+.border-primary {
+  border-color: $primary !important;
+}
+
+.border-secondary {
+  border-color: $secondary !important;
+}
+
+.border-dark {
+  border-color: rgba(38, 56, 51, 0.7) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .container,
+  .container-fluid {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .py-5 {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  .p-5 {
+    padding: 1.5rem !important;
+  }
+
+  .display-3 {
+    font-size: clamp(2rem, 12vw, 2.75rem);
+    line-height: 1.08;
+  }
+
+  .display-4 {
+    font-size: clamp(1.8rem, 10vw, 2.35rem);
+    line-height: 1.12;
+  }
+
+  .btn {
+    min-height: 44px;
+    width: auto;
+    max-width: 100%;
+    padding-right: 1rem !important;
+    padding-left: 1rem !important;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      transform: none !important;
+    }
+  }
+
+  .btn.w-100 {
+    width: fit-content !important;
+    min-width: 150px;
+  }
+}
